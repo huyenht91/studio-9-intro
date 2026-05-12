@@ -14,7 +14,10 @@ public enum BrandAssets {
     // Call once before the scene renders. Safe to call multiple times.
     public static func registerFonts() {
         for name in [FontName.medium, FontName.semiBold] {
-            guard let url = Bundle.module.url(forResource: name, withExtension: "ttf") else { continue }
+            guard let url = Bundle.module.url(forResource: name, withExtension: "ttf") else {
+                assertionFailure("Missing bundled font: \(name).ttf")
+                continue
+            }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
     }
