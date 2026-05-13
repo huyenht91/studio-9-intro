@@ -24,7 +24,7 @@ public class Studio9IntroScene: SKScene {
     public init(configuration: Configuration = .default, onComplete: @escaping () -> Void) {
         self.configuration = configuration
         self.onComplete = onComplete
-        super.init(size: UIScreen.main.bounds.size)
+        super.init(size: CGSize(width: 390, height: 844))  // resized to view bounds by .resizeFill
         scaleMode = .resizeFill
     }
 
@@ -115,7 +115,7 @@ public class Studio9IntroScene: SKScene {
 
         run(.sequence([
             sequence,
-            .run { [weak self] in self?.onComplete() }
+            .run(onComplete)
         ]))
     }
 }
