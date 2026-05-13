@@ -15,7 +15,6 @@ public enum BrandAssets {
     public static func registerFonts() {
         for name in [FontName.medium, FontName.semiBold] {
             guard let url = Bundle.module.url(forResource: name, withExtension: "ttf") else {
-                // Font file not yet bundled (added in Task 5). Fall back to system font.
                 continue
             }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
